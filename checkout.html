@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Secure checkout - Katana Cave" />
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet" />
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png" />
+    
+    <title>Checkout - Katana Cave</title>
+  </head>
+  <body>
+    <!-- Skip to main content link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Navigation -->
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top" role="navigation" aria-label="Main navigation">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="index.html" aria-label="Katana Cave Home">
+            <img src="logo.png" alt="Katana Cave Logo" width="90" height="70" />
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#katanas">Katanas</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#wakizashi">Wakizashi</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#daggers">Daggers</a>
+              </li>
+            </ul>
+            <div class="navbar-nav">
+              <a class="nav-link cart-link" href="cart.html" aria-label="Shopping cart">
+                <i class="bi bi-cart3" aria-hidden="true"></i>
+                <span class="cart-badge" id="cart-badge">0</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="checkout-page">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="cart.html">Cart</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+          </ol>
+        </nav>
+
+        <h1 class="page-title">
+          <i class="bi bi-lock me-2" aria-hidden="true"></i>Secure Checkout
+        </h1>
+
+        <div class="row">
+          <!-- Checkout Form -->
+          <div class="col-lg-7">
+            <form id="checkout-form" class="checkout-form" novalidate>
+              <!-- Contact Information -->
+              <section class="checkout-section">
+                <h2 class="h4">
+                  <span class="section-number">1</span>
+                  Contact Information
+                </h2>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="name" class="form-label">Full Name *</label>
+                    <input 
+                      type="text" 
+                      class="form-control" 
+                      id="name" 
+                      name="name" 
+                      placeholder="John Doe"
+                      required
+                      autocomplete="name"
+                    />
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input 
+                      type="email" 
+                      class="form-control" 
+                      id="email" 
+                      name="email" 
+                      placeholder="john@example.com"
+                      required
+                      autocomplete="email"
+                    />
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone Number *</label>
+                    <input 
+                      type="tel" 
+                      class="form-control" 
+                      id="phone" 
+                      name="phone" 
+                      placeholder="+92-300-1234567"
+                      required
+                      autocomplete="tel"
+                    />
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Shipping Address -->
+              <section class="checkout-section">
+                <h2 class="h4">
+                  <span class="section-number">2</span>
+                  Shipping Address
+                </h2>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="address" class="form-label">Street Address *</label>
+                    <input 
+                      type="text" 
+                      class="form-control" 
+                      id="address" 
+                      name="address" 
+                      placeholder="123 Main Street, Apartment 4B"
+                      required
+                      autocomplete="street-address"
+                    />
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="city" class="form-label">City *</label>
+                    <input 
+                      type="text" 
+                      class="form-control" 
+                      id="city" 
+                      name="city" 
+                      placeholder="Karachi"
+                      required
+                      autocomplete="address-level2"
+                    />
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="postalCode" class="form-label">Postal Code *</label>
+                    <input 
+                      type="text" 
+                      class="form-control" 
+                      id="postalCode" 
+                      name="postalCode" 
+                      placeholder="75500"
+                      required
+                      autocomplete="postal-code"
+                    />
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-12">
+                    <label for="country" class="form-label">Country *</label>
+                    <select class="form-select" id="country" name="country" required autocomplete="country">
+                      <option value="">Select a country</option>
+                      <option value="Pakistan" selected>Pakistan</option>
+                      <option value="India">India</option>
+                      <option value="United Arab Emirates">United Arab Emirates</option>
+                      <option value="Saudi Arabia">Saudi Arabia</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="United States">United States</option>
+                      <option value="Canada">Canada</option>
+                      <option value="Australia">Australia</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Payment Method -->
+              <section class="checkout-section">
+                <h2 class="h4">
+                  <span class="section-number">3</span>
+                  Payment Method
+                </h2>
+                <div class="payment-options">
+                  <div class="form-check payment-option active">
+                    <input 
+                      class="form-check-input" 
+                      type="radio" 
+                      name="paymentMethod" 
+                      id="cod" 
+                      value="cod" 
+                      checked
+                    />
+                    <label class="form-check-label" for="cod">
+                      <i class="bi bi-cash me-2" aria-hidden="true"></i>
+                      <span>
+                        <strong>Cash on Delivery</strong>
+                        <small class="d-block text-muted">Pay when you receive your order</small>
+                      </span>
+                    </label>
+                  </div>
+                  <div class="form-check payment-option">
+                    <input 
+                      class="form-check-input" 
+                      type="radio" 
+                      name="paymentMethod" 
+                      id="card" 
+                      value="card"
+                      disabled
+                    />
+                    <label class="form-check-label" for="card">
+                      <i class="bi bi-credit-card me-2" aria-hidden="true"></i>
+                      <span>
+                        <strong>Card Payment</strong>
+                        <small class="d-block text-muted">Coming soon</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Order Notes -->
+              <section class="checkout-section">
+                <h2 class="h4">
+                  <span class="section-number">4</span>
+                  Additional Notes <small class="text-muted">(Optional)</small>
+                </h2>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="notes" class="form-label">Order Notes</label>
+                    <textarea 
+                      class="form-control" 
+                      id="notes" 
+                      name="notes" 
+                      rows="3"
+                      placeholder="Any special instructions for your order..."
+                    ></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Place Order Button (Mobile) -->
+              <div class="d-lg-none mt-4">
+                <button type="submit" class="btn buy-now-button w-100 btn-lg" id="place-order-btn-mobile">
+                  <i class="bi bi-check-circle me-2" aria-hidden="true"></i>Place Order
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="col-lg-5">
+            <div class="order-summary-sidebar">
+              <h2 class="h4">Order Summary</h2>
+              <hr />
+              
+              <!-- Order Items -->
+              <div id="order-summary-items" class="order-items">
+                <!-- Items will be rendered by JavaScript -->
+              </div>
+
+              <hr />
+
+              <!-- Totals -->
+              <div class="summary-totals">
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Subtotal</span>
+                  <span id="order-subtotal">Rs.0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Shipping</span>
+                  <span class="text-success" id="order-shipping">FREE</span>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between mb-3">
+                  <strong class="h5">Total</strong>
+                  <strong class="h5" id="order-total">Rs.0</strong>
+                </div>
+              </div>
+
+              <!-- Place Order Button (Desktop) -->
+              <button type="submit" form="checkout-form" class="btn buy-now-button w-100 btn-lg d-none d-lg-block" id="place-order-btn">
+                <i class="bi bi-check-circle me-2" aria-hidden="true"></i>Place Order
+              </button>
+
+              <!-- Security Badge -->
+              <div class="security-badge text-center mt-4">
+                <i class="bi bi-shield-check text-success me-2" aria-hidden="true"></i>
+                <span class="small text-muted">Your information is secure and encrypted</span>
+              </div>
+
+              <!-- Edit Cart Link -->
+              <div class="text-center mt-3">
+                <a href="cart.html" class="text-muted">
+                  <i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit cart
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <img src="logo.png" alt="Katana Cave" width="80" height="60" class="mb-3" />
+            <p>Premium Japanese swords and blades, crafted with tradition and precision.</p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h4>Quick Links</h4>
+            <nav aria-label="Footer navigation">
+              <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#katanas">Katanas</a></li>
+                <li><a href="index.html#wakizashi">Wakizashi</a></li>
+                <li><a href="index.html#daggers">Daggers</a></li>
+                <li><a href="cart.html">Cart</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h4>Contact Info</h4>
+            <address>
+              <p><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Karachi, Pakistan</p>
+              <p><i class="bi bi-envelope me-2" aria-hidden="true"></i>info@katanacave.com</p>
+              <p><i class="bi bi-phone me-2" aria-hidden="true"></i>+92-300-1234567</p>
+            </address>
+          </div>
+        </div>
+        <hr />
+        <div class="text-center">
+          <small>&copy; 2024 Katana Cave. All rights reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>
