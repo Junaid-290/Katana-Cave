@@ -1,5 +1,5 @@
 /**
- * Katana Cave - E-Commerce Styles
+ * Katana Cave - E-Commerce Styles -personal project-
  * Modern, accessible, and responsive design
  */
 
@@ -72,9 +72,8 @@ html {
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-image: url('Background/night.jpeg');
+  background-image: url('Background/katana-sword-with-japanese-sun.jpg');
   background-size: cover;
-  background-attachment: fixed;
   background-repeat: no-repeat;
   background-position: center;
   color: var(--color-text-primary);
@@ -1497,7 +1496,7 @@ textarea:focus {
   outline-offset: 2px;
 }
 
-/* Reduced Motion */
+/* Reduced Motion for th accessability*/
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
